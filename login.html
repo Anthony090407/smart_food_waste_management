@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - SmartWaste</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter', sans-serif; }
+  body {
+    background: #e9f2ff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+  }
+  .auth {
+    background:#fff;
+    padding:50px 40px;
+    border-radius:15px;
+    box-shadow:0 12px 28px rgba(0,0,0,0.1);
+    width:100%;
+    max-width:420px;
+    text-align:center;
+    transition:transform 0.3s ease;
+  }
+  .auth:hover { transform: translateY(-5px); }
+  .auth h2 { color:#0d47a1; font-size:2.2rem; margin-bottom:35px; }
+  .auth form { display:flex; flex-direction:column; gap:20px; }
+  .auth input {
+    padding:15px 18px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    font-size:1rem;
+    transition: all 0.3s ease;
+    width:100%;
+  }
+  .auth input:focus {
+    border-color:#1565c0;
+    outline:none;
+    box-shadow:0 0 8px rgba(21,101,192,0.4);
+  }
+  .password-wrapper { position: relative; display:flex; align-items:center; }
+  .toggle-eye { position:absolute; right:15px; cursor:pointer; font-size:1.2rem; color:#1565c0; user-select:none; }
+  .auth button {
+    padding:15px 0;
+    background:linear-gradient(90deg, #64b5f6, #1565c0);
+    border:none;
+    border-radius:10px;
+    font-size:1rem;
+    font-weight:600;
+    color:#fff;
+    cursor:pointer;
+    transition: all 0.3s ease;
+  }
+  .auth button:hover { background:linear-gradient(90deg, #42a5f5, #0d47a1); transform:translateY(-2px); }
+  .auth p { margin-top:25px; font-size:0.95rem; color:#555; }
+  .auth a { color:#1565c0; text-decoration:none; font-weight:600; transition: opacity 0.3s ease; }
+  .auth a:hover { opacity:0.8; }
+  .popup {
+    position: fixed;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1565c0;
+    color: #fff;
+    padding: 25px 40px;
+    border-radius: 15px;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+    font-size: 1.2rem;
+    opacity: 0;
+    transition: all 0.6s ease;
+    z-index: 999;
+    text-align: center;
+  }
+  .popup.show { top: 50px; opacity: 1; animation: bounce 1s ease; }
+  .popup button {
+    margin-top:15px;
+    padding:8px 18px;
+    border:none;
+    border-radius:8px;
+    background:#64b5f6;
+    color:#fff;
+    font-weight:600;
+    cursor:pointer;
+    transition: background 0.3s ease;
+  }
+  .popup button:hover { background:#42a5f5; }
+  @keyframes bounce { 0% { transform: translate(-50%, -100px); } 50% { transform: translate(-50%, 20px); } 70% { transform: translate(-50%, -10px); } 100% { transform: translate(-50%, 0px); } }
+  @media (max-width:480px) { .auth { padding:35px 25px; } }
+</style>
+</head>
+<body>
+
+<div id="popup" class="popup">
+  <span id="popupText"></span><br>
+  <button onclick="closePopup()">OK</button>
+</div>
+
+<section class="auth">
+  <h2>Login</h2>
+  <form id="loginForm">
+    <input type="email" id="email" placeholder="Email" required>
+    <div class="password-wrapper">
+      <input type="password" id="password" placeholder="Password" required>
+      <span class="toggle-eye" onclick="togglePassword()">👁️</span>
+    </div>
+    <button type="submit">Login</button>
+  </form>
+  <p>Don't have an account? <a href="signup.html">Sign Up</a></p>
+</section>
+
+<script>
+const loginForm = document.getElementById('loginForm');
+loginForm.addEventListener('submit', async (e) => {
+  e.preventDefault(); // Prevent page reload
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value.trim();
+  const popup = document.getElementById('popup');
+  const popupText = document.getElementById('popupText');
+
+  if (!email || !password) {
+    popupText.textContent = '⚠️ Please enter valid credentials.';
+    popup.classList.add('show');
+    return;
+  }
+
+  const formData = new FormData();
+  formData.append('email', email);
+  formData.append('password', password);
+
+  try {
+    const response = await fetch('login.php', { method: 'POST', body: formData });
+    const result = (await response.text()).trim();
+
+    if (result === 'success') {
+      popupText.textContent = '🎉 Login successful!';
+      popup.classList.add('show');
+      setTimeout(() => { window.location.href = 'index.html'; }, 1500);
+    } else if (result === 'error_email') {
+      popupText.textContent = '📧 Email not found!';
+      popup.classList.add('show');
+    } else if (result === 'error_password') {
+      popupText.textContent = '🔑 Wrong password!';
+      popup.classList.add('show');
+    } else {
+      popupText.textContent = '⚠️ Something went wrong.';
+      popup.classList.add('show');
+    }
+  } catch (err) {
+    popupText.textContent = '⚠️ Server error. Try again later.';
+    popup.classList.add('show');
+  }
+});
+
+function closePopup() {
+  document.getElementById('popup').classList.remove('show');
+}
+
+function togglePassword() {
+  const passwordField = document.getElementById('password');
+  passwordField.type = passwordField.type === 'password' ? 'text' : 'password';
+}
+
+
+function togglePassword() {
+  const passwordField = document.getElementById('password');
+  const toggleEye = document.querySelector('.toggle-eye');
+
+  if (passwordField.type === 'password') {
+    passwordField.type = 'text';
+    toggleEye.textContent = '🙈'; // Change to hide emoji
+  } else {
+    passwordField.type = 'password';
+    toggleEye.textContent = '👁️'; // Change back to show emoji
+  }
+}
+</script>
+
+</body>
+</html>

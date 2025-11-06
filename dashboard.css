@@ -1,0 +1,110 @@
+body {
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  background: #f0f5f2;
+  color: #333;
+}
+
+header {
+  background: #1b5e20;
+  color: #fff;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header a { color: #fff; text-decoration: none; margin-left: 20px; }
+header a:hover { opacity: 0.85; }
+
+.dashboard {
+  display: flex;
+  min-height: 80vh;
+}
+
+.sidebar {
+  width: 200px;
+  background: #e8f5e9;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.sidebar button {
+  padding: 12px;
+  border: none;
+  background: #81c784;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.sidebar button:hover { background: #66bb6a; }
+
+.content {
+  flex: 1;
+  padding: 30px;
+}
+
+.panel {
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.panel h2 { color: #2e7d32; margin-bottom: 20px; }
+
+.panel label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.panel input, .panel select, .panel button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.panel input:focus, .panel select:focus {
+  outline: none;
+  border-color: #388e3c;
+  box-shadow: 0 0 6px rgba(56,142,60,0.4);
+}
+
+.panel button {
+  background: #388e3c;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+.panel button:hover { background: #2e7d32; }
+
+#donationList div, #foodNearby div {
+  background: #f1f8f1;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#donationList div button, #foodNearby div button {
+  background: #81c784;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+}
+#donationList div button:hover, #foodNearby div button:hover {
+  background: #66bb6a;
+}

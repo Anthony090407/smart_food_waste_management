@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NGO Dashboard | SmartWaste</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #f4f8ff; display: flex; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background: #0056b3;
+      color: white;
+      height: 100vh;
+      padding: 20px;
+      position: fixed;
+      left: 0; top: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .sidebar h2 { text-align: center; margin-bottom: 20px; }
+    .nav-buttons { display: flex; flex-direction: column; gap: 15px; }
+    .nav-buttons button {
+      background: #007bff;
+      border: none;
+      padding: 10px;
+      color: white;
+      font-size: 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .nav-buttons button:hover { background: #004080; }
+
+    /* Main content */
+    .main-content {
+      margin-left: 240px;
+      padding: 30px;
+      flex: 1;
+    }
+    h2 { color: #004080; margin-bottom: 20px; }
+
+    /* Form */
+    form {
+      display: flex; flex-wrap: wrap; gap: 15px;
+      background: white; padding: 20px;
+      border-radius: 10px; box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+    form input, form select, form button {
+      padding: 10px; font-size: 14px;
+      border: 1px solid #ccc; border-radius: 6px;
+    }
+    form input, form select { flex: 1 1 200px; }
+    form button {
+      background: #007bff; color: white;
+      border: none; cursor: pointer;
+      flex: 1 1 100%; transition: background 0.3s;
+    }
+    form button:hover { background: #0056b3; }
+
+    /* Map */
+    #map {
+      margin-top: 20px; height: 400px; width: 100%;
+      border-radius: 10px; overflow: hidden;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    }
+    #locationDisplay { margin-top: 10px; font-weight: bold; color: #333; }
+
+    /* Donation list */
+    #foodList { margin-top: 20px; list-style: none; padding: 0; }
+    #foodList li {
+      background: white; margin-bottom: 10px;
+      padding: 12px; border-radius: 8px;
+      border-left: 6px solid #007bff;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    /* Live location button */
+    #liveLocationBtn {
+      margin-top: 15px;
+      background: #28a745;
+      color: white;
+      border: none;
+      padding: 10px;
+      font-size: 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    #liveLocationBtn:hover { background: #1c7c31; }
+
+    #popupMsg {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* Center horizontally and vertically */
+  background: #28a745;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  display: none;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+  z-index: 1000;
+  animation: fadeInOut 3s forwards;
+}
+ 
+    @keyframes fadeInOut {
+      0% { opacity: 0; transform: translateY(-10px); }
+      10% { opacity: 1; transform: translateY(0); }
+      90% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-10px); }
+    }
+
+    .available-food {
+  margin-top: 30px;
+}
+.available-food h2 {
+  color: #004080;
+  margin-bottom: 15px;
+}
+
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div>
+      <h2>SmartWaste</h2>
+      <div class="nav-buttons">
+        <button onclick="location.href='index.html'">🏠 Home</button>
+        <button onclick="location.href='ngo-registration.html'">↩ Back to Registration</button>
+        <button onclick="location.href='login.html'">🚪 Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <h2>Add Food Donation</h2>
+    <form id="foodForm">
+      <input type="text" id="foodName" placeholder="Food Name" required>
+      <input type="number" id="quantity" placeholder="Quantity (kg)" required>
+      <select id="foodType" required>
+        <option value="">Select Type</option>
+        <option value="Vegetables">Vegetables</option>
+        <option value="Fruits">Fruits</option>
+        <option value="Dairy">Dairy</option>
+        <option value="Grains">Grains</option>
+        <option value="Other">Other</option>
+      </select>
+      <input type="text" id="expiry" placeholder="Expiry Date & Time" required>
+      <input type="text" id="addressInput" placeholder="Address (Optional)">
+      <button type="submit">Add Donation</button>
+    </form>
+
+    <button id="liveLocationBtn">📍 Use My Live Location</button>
+
+   <!-- Available Food Donations -->
+<div class="available-food">
+  <h2>Available Food Donations</h2>
+  <ul id="foodList"></ul>
+</div>
+
+<!-- Map -->
+<div id="map"></div>
+<p id="locationDisplay">Location not set</p>
+
+
+  <!-- Popup message -->
+  <div id="popupMsg">✅ Food added successfully!</div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    // Initialize Flatpickr
+    flatpickr("#expiry", { enableTime: true, dateFormat: "Y-m-d H:i", minDate: "today" });
+
+    const foodList = document.getElementById("foodList");
+    const addressInput = document.getElementById("addressInput");
+    const popupMsg = document.getElementById("popupMsg");
+    let marker;
+
+    // Show popup
+    function showPopup(message) {
+      popupMsg.textContent = message;
+      popupMsg.style.display = "block";
+      setTimeout(() => popupMsg.style.display = "none", 3000);
+    }
+
+    // Map initialization
+    const map = L.map('map').setView([20.5937,78.9629],5);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution:'© OpenStreetMap contributors' }).addTo(map);
+
+    async function getAddress(lat, lng) {
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`);
+        const data = await res.json();
+        return data.display_name || "Address not available";
+      } catch {
+        return "Address not available";
+      }
+    }
+
+    async function setMarker(lat, lng, popupText="Selected Location") {
+      if (marker) map.removeLayer(marker);
+      marker = L.marker([lat, lng]).addTo(map).bindPopup(popupText).openPopup();
+      const addr = await getAddress(lat, lng);
+      marker.setPopupContent(addr);
+      document.getElementById("locationDisplay").textContent = addr;
+      addressInput.value = addr;
+      map.setView([lat, lng], 14);
+    }
+
+    // Map click to set location
+    map.on("click", e => setMarker(e.latlng.lat, e.latlng.lng));
+
+    // Live location
+    document.getElementById("liveLocationBtn").addEventListener("click", () => {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          pos => setMarker(pos.coords.latitude, pos.coords.longitude, "📍 You are here"),
+          () => alert("Permission denied or unavailable.")
+        );
+      } else alert("Geolocation is not supported by this browser.");
+    });
+
+    // Form submission
+    document.getElementById("foodForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("foodName").value;
+      const qty = document.getElementById("quantity").value;
+      const type = document.getElementById("foodType").value;
+      const expiry = document.getElementById("expiry").value;
+      const location = addressInput.value;
+
+      fetch("app_donation.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: `name=${encodeURIComponent(name)}&qty=${encodeURIComponent(qty)}&type=${encodeURIComponent(type)}&expiry=${encodeURIComponent(expiry)}&location=${encodeURIComponent(location)}`
+      })
+      .then(res => res.text())
+      .then(data => {
+        if (data.includes("success") || data.includes("Inserted")) {
+          const li = document.createElement("li");
+          li.textContent = `${name} (${qty}kg) - ${type} - ${expiry} - ${location}`;
+          foodList.appendChild(li);
+
+          showPopup("✅ Food donation added successfully!");
+          foodList.scrollIntoView({ behavior: "smooth" });
+          document.getElementById("foodForm").reset();
+        } else {
+          alert("Error: " + data);
+        }
+      })
+      .catch(err => alert("Fetch error: " + err));
+    });
+  </script>
+</body>
+</html>

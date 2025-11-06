@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NGO Registration | SmartWaste</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* GLOBAL STYLES */
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+body {
+  background: url('images/pic1.jpg') no-repeat center center fixed;
+  background-size: cover;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* OVERLAY FOR READABILITY */
+body::before {
+  content: '';
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: rgba(0,0,0,0.3);
+  z-index: -1;
+}
+
+/* HEADER */
+header {
+  background: rgba(21,101,192,0.9);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 50px;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+header .logo {
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+header nav a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.3s;
+}
+header nav a:hover {
+  background: rgba(255,255,255,0.4);
+}
+
+/* FORM CARD */
+section { 
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 20px;
+}
+form.card {
+  background: rgba(255,255,255,0.9); 
+  border-radius: 12px;
+  max-width: 500px;
+  width: 100%;
+  padding: 40px 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  border: 1px solid rgba(224,231,255,0.8);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+form.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+h2 {
+  color: #1565c0;
+  margin-bottom: 30px;
+  text-align: center;
+  font-size: 1.8rem;
+}
+
+/* INPUTS */
+input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background: #f8faff;
+  font-size: 1rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+input:focus {
+  border-color: #1565c0;
+  box-shadow: 0 0 8px rgba(21,101,192,0.3);
+  outline: none;
+}
+
+/* BUTTON */
+button {
+  background: #1565c0;
+  color: #fff;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: background 0.3s, transform 0.2s;
+}
+button:hover {
+  background: #0d47a1;
+  transform: translateY(-2px);
+}
+
+/* BACK SECTION BUTTONS */
+.back-buttons {
+  margin-top:20px;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+}
+.back-buttons button {
+  width: 48%;
+}
+
+/* MODAL */
+.modal {
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity:0;
+  pointer-events:none;
+  transition: opacity 0.3s ease;
+}
+.modal.active {
+  opacity:1;
+  pointer-events:auto;
+}
+.modal-content {
+  background:#fff;
+  padding:30px 25px;
+  border-radius:12px;
+  text-align:center;
+  max-width:400px;
+  width:90%;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+.modal-content h3 {
+  color:#1565c0;
+  margin-bottom:15px;
+}
+.modal-content p {
+  margin-bottom:20px;
+  color:#333;
+}
+.modal-content button {
+  width:auto;
+  padding:10px 25px;
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  header { flex-direction: column; gap:10px; padding: 15px; }
+  form.card { padding:30px 20px; }
+  header nav a { font-size: 0.9rem; padding: 6px 12px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🍽️ SmartWaste</div>
+  <nav>
+    <a href="index.html">🏠 Home</a>
+  </nav>
+</header>
+
+<section>
+  <form id="ngoForm" class="card">
+    <h2>Register Your NGO</h2>
+  <input type="text" id="ngoName" name="name" placeholder="NGO Name" required>
+<input type="email" id="ngoEmail" name="email" placeholder="Email Address" required>
+<input type="tel" id="ngoPhone" name="phone" placeholder="Contact Number" required
+       pattern="\d{10,12}" maxlength="12" title="Please enter 10 to 12 digits">
+
+
+    <button type="submit">Register NGO</button>
+
+    <!-- BACK SECTION -->
+    <div class="back-buttons">
+      <button type="button" onclick="window.location.href='index.html'" style="background:#4caf50;">🏠 Home</button>
+      <button type="button" onclick="window.location.href='get_started.html'" style="background:#1565c0;">ℹ️ About</button>
+    </div>
+  </form>
+</section>
+
+<!-- MODAL -->
+<div id="congratsModal" class="modal">
+  <div class="modal-content">
+    <h3>🎉 Congratulations!</h3>
+    <p>You are now a registered NGO with SmartWaste. Together, let's fight food waste!</p>
+    <button onclick="closeModal()">Continue</button>
+  </div>
+</div>
+
+<script>
+const form = document.getElementById('ngoForm');
+const modal = document.getElementById('congratsModal');
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+
+  // PHONE VALIDATION
+  const phone = document.getElementById('ngoPhone').value.trim();
+  if (!/^\d{10,12}$/.test(phone)) {
+    alert("Please enter a valid phone number with 10 to 12 digits.");
+    return;
+  }
+
+  // FORM SUBMISSION
+  const formData = new FormData(form);
+  fetch('register_ngo.php', {
+    method: 'POST',
+    body: formData
+  })
+  .then(res => res.text())
+  .then(data => {
+    console.log("Server response:", data);
+    if (data.trim() === "success") {
+      modal.classList.add('active');
+    } else {
+      alert("Error: " + data);
+    }
+  })
+  .catch(err => console.error(err));
+});
+
+function closeModal() {
+  modal.classList.remove('active');
+  window.location.href = 'ngo_dashboard.html';
+}
+</script>
+
+
+
+
+</body>
+</html>

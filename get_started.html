@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get Started | SmartWaste</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; font-family:'Inter', sans-serif; background:#f5f9ff; color:#333; }
+  header { background:#1565c0; color:#fff; padding:20px; display:flex; justify-content:space-between; align-items:center; }
+  header h1 { margin:0; font-size:2rem; }
+  .home-btn {
+    background:#fff;
+    color:#1565c0;
+    padding:10px 20px;
+    border-radius:6px;
+    font-weight:600;
+    text-decoration:none;
+    transition:0.3s;
+  }
+  .home-btn:hover { background:#e3f2fd; }
+  main { max-width:1000px; margin:40px auto; padding:20px; background:#fff; border-radius:12px; box-shadow:0 4px 20px rgba(0,0,0,0.15); }
+  h2 { color:#1565c0; margin-bottom:20px; }
+  h3 { color:#0d47a1; margin-bottom:15px; }
+  p { font-size:1rem; line-height:1.6; margin-bottom:15px; }
+  ul { margin-left:20px; margin-bottom:20px; }
+  .ngo-btn { display:inline-block; background:#1565c0; color:#fff; padding:15px 25px; border-radius:8px; font-weight:600; text-decoration:none; transition:0.3s; margin:5px; }
+  .ngo-btn:hover { background:#0d47a1; }
+  .feature-img { width:100%; max-width:300px; border-radius:12px; margin:10px 0; }
+  .section { margin-bottom:40px; }
+  .cards { display:flex; flex-wrap:wrap; gap:20px; }
+  .card { background:#e3f2fd; padding:15px; border-radius:12px; flex:1 1 250px; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,0.1); }
+  footer { text-align:center; margin-top:40px; color:#555; font-size:0.9rem; }
+
+  .feature-img {
+  width:100%;
+  max-width:300px;
+  border-radius:12px;
+  margin:10px 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover .feature-img {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Hover effect for Impact cards (and can be reused for any card) */
+.cards .card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Welcome to SmartWaste</h1>
+  <a href="index.html" class="home-btn">🏠 Home</a>
+</header>
+
+<main>
+  <!-- About Section -->
+  <section class="section">
+    <h2>About Smart Food Waste Management</h2>
+    <p>SmartWaste is a platform designed to reduce food waste and help NGOs redistribute surplus food effectively. We connect donors with NGOs, food banks, and community kitchens, ensuring that excess food reaches those who need it most.</p>
+    
+    <p>Features include:</p>
+    <ul>
+      <li>Real-time inventory tracking of food donations.</li>
+      <li>Smart expiry notifications to prevent food spoilage.</li>
+      <li>Detailed analytics to understand food waste patterns.</li>
+      <li>Easy NGO registration and management.</li>
+    </ul>
+
+    <p>If you are an NGO looking to receive food donations, click the button below to register:</p>
+    <a href="ngo-registration.html" class="ngo-btn">Register as NGO</a>
+  </section>
+
+  <!-- How It Works Section -->
+ <section class="section">
+  <h2>How SmartWaste Works</h2>
+  <div class="cards">
+    <div class="card">
+      <img src="images/pic1.jpg" alt="Donors" class="feature-img">
+      <h3>Donors</h3>
+      <p>Individuals, restaurants, and stores can easily list surplus food they want to donate.</p>
+    </div>
+    <div class="card">
+      <img src="images/pic4.jpg" alt="NGOs" class="feature-img">
+      <h3>NGOs</h3>
+      <p>Registered NGOs can browse available donations and schedule pickups efficiently.</p>
+    </div>
+    <div class="card">
+      <img src="images/pic6.jpg" alt="Analytics" class="feature-img">
+      <h3>Analytics</h3>
+      <p>Track donation trends, food waste reduction, and optimize redistribution strategies.</p>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Impact Section -->
+  <section class="section">
+    <h2>Our Impact</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>500+ NGOs</h3>
+        <p>Connected to SmartWaste for seamless donation management.</p>
+      </div>
+      <div class="card">
+        <h3>10,000+ Meals</h3>
+        <p>Redistributed to people in need every month.</p>
+      </div>
+      <div class="card">
+        <h3>1,000+ Donors</h3>
+        <p>Actively reducing food waste in their communities.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="section">
+    <h2>What People Say</h2>
+    <div class="cards">
+      <div class="card">
+        <p>"SmartWaste makes it so easy for our NGO to get fresh food donations regularly!"</p>
+        <strong>- NGO Coordinator</strong>
+      </div>
+      <div class="card">
+        <p>"I love donating my surplus food knowing it reaches people who really need it."</p>
+        <strong>- Local Restaurant Owner</strong>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  &copy; 2025 SmartWaste Management
+</footer>
+
+</body>
+</html>
